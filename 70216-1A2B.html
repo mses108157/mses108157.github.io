@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❄️ 冰雪王國 1A2B ❄️</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:"Microsoft JhengHei",sans-serif;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #9ddcff 0%,
+            #c9eeff 35%,
+            #eafaff 70%,
+            #ffffff 100%
+        );
+
+    overflow-x:hidden;
+}
+
+/* 飄雪 */
+.snow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.9) 2px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,.8) 3px, transparent 3px),
+        radial-gradient(circle, rgba(220,245,255,.9) 2px, transparent 2px);
+
+    background-size:
+        120px 120px,
+        180px 180px,
+        250px 250px;
+
+    animation:snowfall 15s linear infinite;
+}
+
+@keyframes snowfall{
+    from{
+        background-position:0 0,0 0,0 0;
+    }
+    to{
+        background-position:0 1200px,0 900px,0 700px;
+    }
+}
+
+/* 冰晶光暈 */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+
+    background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.6), transparent 25%),
+    radial-gradient(circle at 80% 15%, rgba(255,255,255,.5), transparent 20%),
+    radial-gradient(circle at 50% 70%, rgba(255,255,255,.4), transparent 30%);
+}
+
+.wrapper{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    position:relative;
+    z-index:1;
+}
+
+.container{
+    width:650px;
+    max-width:95%;
+
+    background:rgba(255,255,255,.78);
+
+    backdrop-filter:blur(12px);
+
+    border:3px solid rgba(255,255,255,.8);
+
+    border-radius:28px;
+
+    padding:30px;
+
+    box-shadow:
+        0 0 30px rgba(120,220,255,.7),
+        0 0 80px rgba(180,240,255,.4);
+}
+
+h1{
+    text-align:center;
+    color:#0f6ea8;
+    margin-top:0;
+    text-shadow:0 0 15px rgba(255,255,255,.8);
+}
+
+.subtitle{
+    text-align:center;
+    color:#4f6f82;
+    margin-bottom:25px;
+}
+
+.input-area{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+input{
+    flex:1;
+    min-width:180px;
+
+    padding:14px;
+    font-size:20px;
+    text-align:center;
+
+    border-radius:12px;
+    border:2px solid #bcecff;
+    outline:none;
+}
+
+input:focus{
+    border-color:#4dbfff;
+    box-shadow:0 0 15px rgba(77,191,255,.5);
+}
+
+button{
+    border:none;
+    border-radius:12px;
+    padding:14px 18px;
+    cursor:pointer;
+    color:white;
+    font-weight:bold;
+    transition:.2s;
+
+    background:
+        linear-gradient(
+            135deg,
+            #69d9ff,
+            #3aa5ff
+        );
+}
+
+button:hover{
+    transform:translateY(-2px) scale(1.03);
+}
+
+#message{
+    margin-top:20px;
+    text-align:center;
+    font-weight:bold;
+    min-height:30px;
+}
+
+.success{
+    color:#008d4e;
+    font-size:22px;
+}
+
+.stats{
+    text-align:center;
+    margin-top:10px;
+    color:#406578;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+th{
+    background:#56bfff;
+    color:white;
+}
+
+th,td{
+    padding:12px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#eefaff;
+}
+
+tr:nth-child(odd){
+    background:#f9feff;
+}
+
+.castle{
+    text-align:center;
+    font-size:60px;
+    margin-bottom:10px;
+}
+
+.win-effect{
+    animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:
+            0 0 5px #fff,
+            0 0 10px #fff;
+    }
+
+    to{
+        text-shadow:
+            0 0 10px #fff,
+            0 0 20px #7de3ff,
+            0 0 30px #7de3ff;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="snow"></div>
+
+<div class="wrapper">
+<div class="container">
+
+    <div class="castle">❄️🏰❄️</div>
+
+    <h1>冰雪王國 1A2B</h1>
+
+    <div class="subtitle">
+        冰雪女王設下了神秘數字魔法<br>
+        猜出 4 位不重複數字解除封印！
+    </div>
+
+    <div class="input-area">
+        <input
+            id="guessInput"
+            type="text"
+            maxlength="4"
+            placeholder="輸入4位不重複數字"
+        >
+
+        <button onclick="checkGuess()">
+            猜測
+        </button>
+
+        <button onclick="newGame()">
+            重新開始
+        </button>
+    </div>
+
+    <div id="message"></div>
+
+    <div class="stats">
+        猜測次數：<span id="attempts">0</span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>次數</th>
+                <th>猜測</th>
+                <th>結果</th>
+            </tr>
+        </thead>
+
+        <tbody id="history"></tbody>
+    </table>
+
+</div>
+</div>
+
+<script>
+
+let answer = "";
+let count = 0;
+
+function generateAnswer(){
+
+    let arr = [];
+
+    while(arr.length < 4){
+
+        let n = Math.floor(Math.random()*10).toString();
+
+        if(!arr.includes(n)){
+            arr.push(n);
+        }
+    }
+
+    return arr.join("");
+}
+
+function validGuess(guess){
+
+    if(!/^\d{4}$/.test(guess)){
+        return false;
+    }
+
+    return new Set(guess).size === 4;
+}
+
+function checkGuess(){
+
+    const input = document.getElementById("guessInput");
+    const guess = input.value.trim();
+
+    if(!validGuess(guess)){
+        showMessage(
+            "請輸入 4 位不重複數字",
+            "#d9534f"
+        );
+        return;
+    }
+
+    count++;
+    document.getElementById("attempts").textContent = count;
+
+    let A = 0;
+    let B = 0;
+
+    for(let i=0;i<4;i++){
+
+        if(guess[i] === answer[i]){
+            A++;
+        }
+        else if(answer.includes(guess[i])){
+            B++;
+        }
+    }
+
+    const result = `${A}A${B}B`;
+
+    addHistory(
+        count,
+        guess,
+        result
+    );
+
+    if(A === 4){
+
+        const msg = document.getElementById("message");
+
+        msg.className = "success win-effect";
+
+        msg.innerHTML =
+            `🎉 魔法解除成功！<br>
+             答案是 <b>${answer}</b><br>
+             共猜了 ${count} 次`;
+
+    }else{
+
+        showMessage(
+            `結果：${result}`,
+            "#0f6ea8"
+        );
+    }
+
+    input.value = "";
+    input.focus();
+}
+
+function addHistory(no, guess, result){
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${no}</td>
+        <td>${guess}</td>
+        <td>${result}</td>
+    `;
+
+    document
+        .getElementById("history")
+        .prepend(row);
+}
+
+function showMessage(text,color){
+
+    const msg =
+        document.getElementById("message");
+
+    msg.className = "";
+    msg.style.color = color;
+    msg.innerHTML = text;
+}
+
+function newGame(){
+
+    answer = generateAnswer();
+
+    count = 0;
+
+    document.getElementById("attempts").textContent = "0";
+    document.getElementById("history").innerHTML = "";
+    document.getElementById("message").innerHTML = "";
+    document.getElementById("guessInput").value = "";
+
+    console.log("答案:",answer);
+}
+
+document
+.getElementById("guessInput")
+.addEventListener("keydown",function(e){
+
+    if(e.key === "Enter"){
+        checkGuess();
+    }
+});
+
+newGame();
+
+</script>
+
+</body>
+</html>
